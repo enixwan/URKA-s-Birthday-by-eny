@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Төрсөн өдрийн мэнд хүргэе, URKA!</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #fff0f5, #ffe4ec, #fdf6e4);
+      color: #33292f;
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      color: #c93b6b;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #6d5963;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: #9e2a52;
+      margin-bottom: 12px;
+    }
+    /* Торт ба лаа */
+    .cake-box {
+      text-align: center;
+      padding: 16px 0;
+    }
+    .cake-emoji {
+      font-size: 5rem;
+      display: block;
+      margin-bottom: 12px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .cake-emoji.blown {
+      filter: grayscale(40%) brightness(0.85);
+      transform: scale(0.96);
+    }
+    button {
+      background: #e0487b;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #c53666; }
+
+    /* Зураг */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    /* Бичлэг */
+    .video-wrap video {
+      width: 100%;
+      border-radius: 14px;
+      background: #000;
+    }
+
+    /* Захиа */
+    .letter {
+      background: #fff9fb;
+      border-left: 4px solid #e0487b;
+      padding: 16px;
+      border-radius: 10px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Төрсөн өдрийн мэнд хүргэе! 🎉</h1>
+      <p class="subtitle">Энэ хуудсыг зөвхөн URKA-д зориулав — by eny</p>
+    </div>
+
+    <!-- 🎂 ТОРТ -->
+    <div class="card cake-box">
+      <h2>🎂 Хүслээ шивнээд лаагаа үлээгээрэй</h2>
+      <span id="cake" class="cake-emoji">🎂</span>
+      <button id="blowBtn" type="button">Лаа үлээх ✨</button>
+      <p id="wishStatus" style="margin-top: 12px; color: #7a5c68;"></p>
+    </div>
+
+    <!-- 🖼️ ЗУРАГ -->
+    <div class="card">
+      <h2>🖼️ Дурсамжит зургууд</h2>
+      <div class="gallery">
+        <!-- Доорх src="..." дотор өөрийн зургийн линкийг эсвэл файлын нэрийг бичнэ -->
+        <img src="https://placehold.co/400x300/ffd6e5/8a244b?text=Zurag+1" alt="Зураг 1" />
+        <img src="https://placehold.co/400x300/ffe9c7/7a4b12?text=Zurag+2" alt="Зураг 2" />
+        <img src="https://placehold.co/400x300/e5e0ff/3b2d85?text=Zurag+3" alt="Зураг 3" />
+      </div>
+    </div>
+
+    <!-- 🎬 БИЧЛЭГ -->
+    <div class="card video-wrap">
+      <h2>🎬 Төрсөн өдрийн бичлэг</h2>
+      <!-- Доорх src="..." дотор .mp4 видео файлын нэр эсвэл шууд линкийг тавина -->
+      <video controls playsinline>
+        <source src="birthday-video.mp4" type="video/mp4" />
+        Таны хөтөч видео тоглуулахыг дэмжихгүй байна.
+      </video>
+    </div>
+
+    <!-- 💌 ЗАХИА -->
+    <div class="card">
+      <h2>💌 Захиа</h2>
+      <div class="letter">Сайн уу URKA,
+
+Төрсөн өдрийн чинь баярын мэндийг хүргэе! Энэ шинэ насанд чинь эрүүл энх, аз жаргал, инээмсэглэлээр дүүрэн мөчүүд олон байх болтугай.
+
+Хүндэтгэсэн,
+eny</div>
+    </div>
+  </div>
+
+  <script>
+    const cake = document.getElementById("cake");
+    const blowBtn = document.getElementById("blowBtn");
+    const wishStatus = document.getElementById("wishStatus");
+    let blown = false;
+
+    blowBtn.addEventListener("click", () => {
+      blown = !blown;
+      if (blown) {
+        cake.classList.add("blown");
+        blowBtn.textContent = "Лаа дахин асаах 🕯️";
+        wishStatus.textContent = "Хүсэл чинь биелэх болтугай! 🌟";
+      } else {
+        cake.classList.remove("blown");
+        blowBtn.textContent = "Лаа үлээх ✨";
+        wishStatus.textContent = "";
+      }
+    });
+  </script>
+</body>
+</html>
